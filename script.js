@@ -592,14 +592,14 @@ const BLACK_FRIDAY_FIM = new Date('2026-12-13T00:00:00-03:00');
 function initDesafio() {
   if (Date.now() >= BLACK_FRIDAY_FIM) document.querySelectorAll('[data-black-friday]').forEach((el) => el.remove());
 
-  // Preço da condição especial: o número desce de 259 até 179 quando aparece na tela
+  // Preço da condição especial: o número desce de 259 até 197 quando aparece na tela
   const preco = $('[data-bf-preco]');
   if (preco) {
     new IntersectionObserver(([e], obs) => {
       if (!e.isIntersecting) return;
       obs.disconnect();
       setTimeout(() => {
-        countUp(preco, 179, { from: 259, duration: 2200 });
+        countUp(preco, 197, { from: 259, duration: 2200 });
         setTimeout(() => preco.closest('.bf-precos').classList.add('chegou'), 2200);
       }, 400);
     }, { threshold: 0.6 }).observe(preco);
