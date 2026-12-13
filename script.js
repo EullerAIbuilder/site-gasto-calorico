@@ -5,8 +5,8 @@ const PROFISSIONAL = {
   nome: 'Euller Augusto',
   nomeCompleto: 'Euller Augusto Gonçalves Targino e Silva',
   crn: 'CRN-3 92786',                                   // vazio = não exibe
-  instagram: '@oeulleraugusto',
-  instagramUrl: 'https://www.instagram.com/oeulleraugusto/',
+  instagram: '@euller.nutri',
+  instagramUrl: 'https://www.instagram.com/euller.nutri/',
   youtubeNome: '@oeulleraugusto',
   youtubeUrl: 'https://www.youtube.com/@oeulleraugusto',
   whatsappUrl: 'https://wa.me/5511971972977',           // se vazio, o botão de consulta abre o Instagram
