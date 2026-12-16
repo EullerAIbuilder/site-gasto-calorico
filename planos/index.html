@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Planos | Euller Augusto · Nutricionista</title>
-  <meta name="description" content="Planos de acompanhamento nutricional on-line com Euller Augusto (CRN-3 92786): consulta avulsa, mensal, trimestral e semestral, com o app 10 em 10 nos planos maiores.">
+  <meta name="description" content="Planos de acompanhamento nutricional on-line com Euller Augusto (CRN-3 92786): consulta avulsa, mensal, trimestral, semestral e anual, com o app 10 em 10 nos planos maiores.">
   <link rel="canonical" href="https://www.eulleraugusto.com.br/planos/">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -25,13 +25,13 @@
     .pl-topo p { color: #d8cfbb; margin-top: 12px; }
 
     /* seletor de tempo: uma "régua" com 4 paradas */
-    .pl-regua { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 860px; margin: 68px auto 0; padding: 6px; border-radius: 999px; background: rgba(251,246,236,.06); border: 1px solid rgba(217,196,155,.25); }
+    .pl-regua { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); max-width: 960px; margin: 68px auto 0; padding: 6px; border-radius: 999px; background: rgba(251,246,236,.06); border: 1px solid rgba(217,196,155,.25); }
     .pl-regua button { position: relative; z-index: 1; border: 0; background: none; color: #d8cfbb; font: 600 .95rem 'Poppins', sans-serif; padding: 14px 8px; border-radius: 999px; cursor: pointer; transition: color .35s; }
     .pl-regua button small { display: block; font-weight: 400; font-size: .74rem; opacity: .8; }
     .pl-regua button.on { color: #1d2018; }
-    .pl-regua .pl-bola { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 4); border-radius: 999px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); box-shadow: 0 8px 24px rgba(184,154,106,.4); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
-    /* chave que abraça o trimestral e o semestral */
-    .pl-regua .pl-chave { position: absolute; left: calc(50% + 10px); right: 16px; top: -19px; height: 12px; border: 1.5px solid var(--gold-light); border-bottom: 0; border-radius: 12px 12px 0 0; pointer-events: none; }
+    .pl-regua .pl-bola { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 5); border-radius: 999px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); box-shadow: 0 8px 24px rgba(184,154,106,.4); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+    /* chave que abraça o trimestral, o semestral e o anual */
+    .pl-regua .pl-chave { position: absolute; left: calc(40% + 10px); right: 16px; top: -19px; height: 12px; border: 1.5px solid var(--gold-light); border-bottom: 0; border-radius: 12px 12px 0 0; pointer-events: none; }
     .pl-chave b { position: absolute; left: 50%; top: -13px; transform: translateX(-50%); background: var(--gold-light); color: #1d2018; font: 600 .74rem 'Poppins', sans-serif; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
     .pl-chave svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; vertical-align: -2px; margin-right: 4px; }
 
@@ -48,7 +48,14 @@
     .pl-preco { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 2px; }
     .pl-preco span { font-size: 1.1rem; color: var(--gold-light); font-weight: 600; }
     .pl-preco strong { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 4.2rem); line-height: 1; background-image: linear-gradient(180deg, #fff3c4, #e6c65c 40%, #c9a227 75%, #8a6d12); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .pl-mes { color: #bdb39c; font-size: .9rem; min-height: 1.4em; }
+    .pl-parc { color: var(--gold-light); font-size: .95rem; font-weight: 500; min-height: 1.4em; margin-top: 18px; }
+    .pl-parc + .pl-preco { margin-top: 2px; }
+    .pl-preco small { font-family: 'Poppins', sans-serif; font-size: 1rem; color: #bdb39c; font-weight: 400; }
+    .pl-mes { color: #bdb39c; font-size: .92rem; min-height: 1.4em; }
+    .pl-vista { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 14px; border-radius: 14px; background: rgba(143,209,158,.12); border: 1px solid rgba(143,209,158,.35); color: #e8f5ea; font-size: .92rem; }
+    .pl-vista b { color: #8fd19e; font-size: 1.05rem; }
+    .pl-vista em { font-style: normal; background: #8fd19e; color: #14301c; font-weight: 600; font-size: .78rem; padding: 2px 9px; border-radius: 999px; }
+    .pl-vista[hidden] { display: none; }
     .pl-lista { list-style: none; margin: 22px 0 24px; padding-top: 20px; border-top: 1px solid rgba(217,196,155,.2); display: flex; flex-direction: column; gap: 11px; }
     .pl-lista li { display: flex; gap: 12px; align-items: flex-start; font-size: .96rem; color: #efe6d2; transition: opacity .4s, color .4s; }
     .pl-lista li svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: var(--gold-light); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; }
@@ -89,7 +96,7 @@
     .pl-compara h2 { text-align: center; font-size: clamp(1.6rem, 3vw, 2.2rem); }
     .pl-compara h2 em { color: var(--gold); font-style: italic; }
     .pl-tabela-wrap { overflow-x: auto; margin-top: 26px; border-radius: 24px; box-shadow: var(--shadow); }
-    .pl-tabela { width: 100%; min-width: 700px; border-collapse: collapse; background: #fff; font-size: .93rem; }
+    .pl-tabela { width: 100%; min-width: 820px; border-collapse: collapse; background: #fff; font-size: .93rem; }
     .pl-tabela th, .pl-tabela td { padding: 14px 16px; text-align: center; border-bottom: 1px solid var(--gray-300); }
     .pl-tabela th:first-child, .pl-tabela td:first-child { text-align: left; color: var(--gray-600); }
     .pl-tabela thead th { background: var(--green-900); color: var(--white); font-family: 'Playfair Display', serif; font-size: 1.05rem; }
@@ -109,14 +116,15 @@
     @media (max-width: 600px) {
       .pl { padding: 36px 0 60px; }
       .pl-regua { border-radius: 22px; }
-      .pl-regua button { padding: 12px 1px; font-size: min(.82rem, 3.4vw); }
-      .pl-regua .pl-chave { left: calc(50% + 2px); right: 8px; }
+      .pl-regua button { padding: 12px 1px; font-size: min(.8rem, 3.1vw); }
+      .pl-regua button small { font-size: min(.68rem, 2.6vw); }
+      .pl-regua .pl-chave { left: calc(40% + 2px); right: 8px; }
       .pl-chave b { font-size: min(.68rem, 2.9vw); padding: 3px 8px; }
       .pl-chave svg { width: 11px; height: 11px; margin-right: 2px; }
       .pl-regua .pl-bola { border-radius: 18px; }
       .pl-painel { padding: 26px 22px; }
       .pl-botoes .btn { width: 100%; justify-content: center; }
-      .pl-tabela { min-width: 540px; font-size: .82rem; }
+      .pl-tabela { min-width: 640px; font-size: .82rem; }
       .pl-tabela th, .pl-tabela td { padding: 11px 8px; }
       .pl-tabela th:first-child, .pl-tabela td:first-child { width: 34%; }
     }
@@ -160,14 +168,17 @@
           <button role="tab" data-p="1">Mensal<small>1 mês</small></button>
           <button role="tab" data-p="2">Trimestral<small>3 meses</small></button>
           <button role="tab" data-p="3">Semestral<small>6 meses</small></button>
+          <button role="tab" data-p="4">Anual<small>12 meses</small></button>
         </div>
 
         <div class="pl-palco">
           <div class="pl-painel" aria-live="polite">
             <div class="pl-nome" id="plNome">Trimestral</div>
             <div class="pl-tempo" id="plTempo"></div>
-            <div class="pl-preco"><span>R$</span><strong id="plPreco">0</strong></div>
+            <div class="pl-parc" id="plParc"></div>
+            <div class="pl-preco"><span>R$</span><strong id="plPreco">0</strong><small id="plPorMes"></small></div>
             <div class="pl-mes" id="plMes"></div>
+            <div class="pl-vista" id="plVista" hidden></div>
             <ul class="pl-lista" id="plLista"></ul>
             <div class="pl-botoes">
               <a id="plBotao" class="btn btn-gold btn-pulse" target="_blank" rel="noopener" href="#">Quero este plano</a>
@@ -209,15 +220,18 @@
       <div class="pl-tabela-wrap" data-reveal>
         <table class="pl-tabela">
           <thead>
-            <tr><th></th><th>Avulsa<small>R$ 189</small></th><th>Mensal<small>R$ 329</small></th><th class="col-app">Trimestral<small>R$ 549</small></th><th class="col-app">Semestral<small>R$ 949</small></th></tr>
+            <tr><th></th><th>Avulsa<small>R$ 189</small></th><th>Mensal<small>R$ 329</small></th><th class="col-app">Trimestral<small>R$ 479</small></th><th class="col-app">Semestral<small>R$ 937</small></th><th class="col-app">Anual<small>R$ 1.597</small></th></tr>
           </thead>
           <tbody>
-            <tr><td>Consultas (inicial + retornos)</td><td>1</td><td>2</td><td class="col-app">3</td><td class="col-app">6</td></tr>
-            <tr><td>Plano alimentar individualizado</td><td class="sim">✓</td><td class="sim">✓</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td></tr>
-            <tr><td>Ajustes do plano nos retornos</td><td class="nao">—</td><td class="sim">✓</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td></tr>
-            <tr><td>WhatsApp direto comigo</td><td class="nao">—</td><td>1 mês</td><td class="col-app">3 meses</td><td class="col-app">6 meses</td></tr>
-            <tr class="linha-app"><td>App 10 em 10 (dieta, evolução, treinos, lembretes)</td><td class="nao">—</td><td class="nao">—</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td></tr>
-            <tr><td>Equivale por mês</td><td>—</td><td>R$ 329</td><td class="col-app">R$ 183</td><td class="col-app">R$ 158</td></tr>
+            <tr><td>Consultas (inicial + retornos)</td><td>1</td><td>2</td><td class="col-app">3</td><td class="col-app">6</td><td class="col-app">9</td></tr>
+            <tr><td>Frequência dos retornos</td><td class="nao">—</td><td>1 no mês</td><td class="col-app">A cada 30 dias</td><td class="col-app">A cada 30 dias</td><td class="col-app">Todo mês por 6 meses, depois a cada 2 meses</td></tr>
+            <tr><td>Plano alimentar individualizado</td><td class="sim">✓</td><td class="sim">✓</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td></tr>
+            <tr><td>Ajustes do plano nos retornos</td><td class="nao">—</td><td class="sim">✓</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td></tr>
+            <tr><td>WhatsApp direto comigo</td><td class="nao">—</td><td>1 mês</td><td class="col-app">3 meses</td><td class="col-app">6 meses</td><td class="col-app">12 meses</td></tr>
+            <tr class="linha-app"><td>App 10 em 10 (dieta, evolução, treinos, lembretes)</td><td class="nao">—</td><td class="nao">—</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td><td class="col-app sim">✓</td></tr>
+            <tr><td>Parcelado no cartão</td><td>—</td><td>—</td><td class="col-app">3x de R$ 159,67</td><td class="col-app">6x de R$ 156,17</td><td class="col-app">12x de R$ 133,08</td></tr>
+            <tr class="linha-app"><td>À vista</td><td>R$ 189</td><td>R$ 329</td><td class="col-app">R$ 445</td><td class="col-app">R$ 846,50</td><td class="col-app">R$ 1.297</td></tr>
+            <tr><td>À vista equivale por mês</td><td>—</td><td>R$ 329</td><td class="col-app">R$ 148,33</td><td class="col-app">R$ 141,08</td><td class="col-app">R$ 108,08</td></tr>
           </tbody>
         </table>
       </div>
@@ -237,12 +251,15 @@
     const CHK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     const ITENS = ['Consulta completa e plano alimentar individualizado', 'Retornos com ajustes no plano', 'WhatsApp direto comigo', '<b>App 10 em 10</b> no seu celular', 'Materiais de apoio e calculadora de gasto calórico'];
     const PLANOS = [
-      { nome: 'Consulta avulsa', tempo: '1 consulta', preco: 189, mes: '', tem: [1, 0, 0, 0, 1], extra: ['', '', '', '', ''], frase: 'Para uma orientação pontual ou para começar.', msg: 'a consulta avulsa' },
-      { nome: 'Mensal', tempo: '1 mês · consulta + 1 retorno', preco: 329, mes: '', tem: [1, 1, 1, 0, 1], extra: ['', ' (1 retorno)', ' durante o mês', '', ''], frase: 'O primeiro mês, com um ajuste no meio do caminho.', msg: 'o plano mensal' },
-      { nome: 'Trimestral', tempo: '3 meses · consulta + 2 retornos', preco: 549, mes: 'equivale a R$ 183 por mês', tem: [1, 1, 1, 1, 1], extra: ['', ' (2 retornos)', ' nos 3 meses', ' durante os 3 meses', ''], frase: 'Tempo para o hábito virar rotina, com o app do seu lado.', msg: 'o plano trimestral' },
-      { nome: 'Semestral', tempo: '6 meses · consulta + 5 retornos', preco: 949, mes: 'equivale a R$ 158 por mês', tem: [1, 1, 1, 1, 1], extra: ['', ' (5 retornos)', ' nos 6 meses', ' durante os 6 meses', ''], frase: 'Para emagrecer e manter: o menor valor por mês.', msg: 'o plano semestral' },
+      { nome: 'Consulta avulsa', tempo: '1 consulta', preco: 189, tem: [1, 0, 0, 0, 1], extra: ['', '', '', '', ''], frase: 'Para uma orientação pontual ou para começar.', msg: 'a consulta avulsa' },
+      { nome: 'Mensal', tempo: '1 mês · consulta + 1 retorno', preco: 329, tem: [1, 1, 1, 0, 1], extra: ['', ' (1 retorno)', ' durante o mês', '', ''], frase: 'O primeiro mês, com um ajuste no meio do caminho.', msg: 'o plano mensal' },
+      { nome: 'Trimestral', tempo: '3 meses · consulta + 2 retornos', preco: 479, parc: 3, vista: 445, tem: [1, 1, 1, 1, 1], extra: ['', ' (2 retornos, a cada 30 dias)', ' nos 3 meses', ' durante os 3 meses', ''], frase: 'Tempo para o hábito virar rotina, com o app do seu lado.', msg: 'o plano trimestral' },
+      { nome: 'Semestral', tempo: '6 meses · consulta + 5 retornos', preco: 937, parc: 6, vista: 846.5, tem: [1, 1, 1, 1, 1], extra: ['', ' (5 retornos, a cada 30 dias)', ' nos 6 meses', ' durante os 6 meses', ''], frase: 'Para emagrecer e aprender a manter.', msg: 'o plano semestral' },
+      { nome: 'Anual', tempo: '12 meses · consulta + 8 retornos', preco: 1597, parc: 12, vista: 1297, tem: [1, 1, 1, 1, 1], extra: ['', ' (8 retornos: todo mês no 1º semestre e a cada 2 meses no 2º)', ' nos 12 meses', ' durante os 12 meses', ''], frase: 'Um ano inteiro de acompanhamento: o menor valor por mês.', msg: 'o plano anual' },
     ];
     const $p = (id) => document.getElementById(id);
+    // 1597 → "1.597"; 159.666 → "159,67"
+    const reais = (v) => { const c = Math.round(v * 100) / 100; return c.toLocaleString('pt-BR', Number.isInteger(c) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     const botoes = document.querySelectorAll('.pl-regua button');
     let precoAtual = 0, anima;
 
@@ -252,8 +269,8 @@
       const ini = precoAtual, t0 = Date.now(), dur = 700;
       (function passo() {
         const k = Math.min(1, (Date.now() - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        precoAtual = Math.round(ini + (alvo - ini) * e);
-        $p('plPreco').textContent = precoAtual.toLocaleString('pt-BR');
+        precoAtual = k < 1 ? Math.round(ini + (alvo - ini) * e) : alvo;
+        $p('plPreco').textContent = reais(precoAtual);
         if (k < 1) anima = setTimeout(passo, 16);
       })();
     }
@@ -264,7 +281,16 @@
       $p('plBola').style.transform = `translateX(${i * 100}%)`;
       $p('plNome').textContent = p.nome;
       $p('plTempo').textContent = p.tempo;
-      $p('plMes').textContent = p.mes;
+      // parcelado: mostra a parcela por mês em destaque; à vista: total com o desconto
+      if (p.parc) {
+        $p('plParc').textContent = `em até ${p.parc}x no cartão de`;
+        $p('plPorMes').textContent = '/mês';
+        $p('plMes').textContent = `Total de R$ ${reais(p.preco)}`;
+        $p('plVista').hidden = false;
+        $p('plVista').innerHTML = `ou <b>R$ ${reais(p.vista)}</b> à vista <em>economize R$ ${reais(p.preco - p.vista)}</em>`;
+      } else {
+        $p('plParc').textContent = ''; $p('plPorMes').textContent = ''; $p('plMes').textContent = ''; $p('plVista').hidden = true;
+      }
       $p('plFrase').textContent = p.frase;
       $p('plLista').innerHTML = ITENS.map((t, j) => `<li class="${p.tem[j] ? '' : 'fora'} ${j === 3 ? 'app' : ''}">${CHK}<span>${t}${p.extra[j]}</span></li>`).join('');
       const app = p.tem[3] === 1;
@@ -272,7 +298,7 @@
       $p('plCadeado').classList.toggle('some', app);
       const base = (typeof PROFISSIONAL !== 'undefined' && PROFISSIONAL.whatsappUrl) || 'https://wa.me/5511971972977';
       $p('plBotao').href = `${base}?text=${encodeURIComponent(`Olá, Euller! Vim pelo site e tenho interesse n${p.msg}.`)}`;
-      animarPreco(p.preco);
+      animarPreco(p.parc ? p.preco / p.parc : p.preco);
     }
     botoes.forEach((b, i) => b.addEventListener('click', () => escolher(i)));
     escolher(2);   // abre no trimestral (o primeiro com o app)
